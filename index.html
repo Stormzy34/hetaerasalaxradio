@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HetaEra Salax Radio</title>
+    <link rel="icon" type="image/jpeg" href="21.jpg">
+    
+    <style>
+        body {
+            background-color: #0d0a0b;
+            background-image: url('assets/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #f3efed;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Dark gradient over the photo, measured from the design */
+        .bg-overlay { background: linear-gradient(180deg, rgba(10,7,9,.82) 0%, rgba(10,7,9,.64) 8%, rgba(10,7,9,.55) 16%, rgba(10,7,9,.455) 24%, rgba(10,7,9,.31) 40%, rgba(10,7,9,.35) 50%, rgba(10,7,9,.40) 71%, rgba(10,7,9,.40) 79%, rgba(10,7,9,.52) 87%, rgba(10,7,9,.58) 95%, rgba(10,7,9,.60) 100%); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0a0b; }
+        .site-title { font-size: clamp(1.9rem, 8.4vw, 3.57rem); line-height: 1.15; text-shadow: 0 2px 22px rgba(10,7,9,.32); }
+        .glass { background: rgba(28, 26, 25, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(243,239,237,.13); border-radius: var(--r-card); box-shadow: 0 14px 44px -14px rgba(10,7,9,.38); }
+        .card { padding: 18px 24px 22px; }
+        .social-icon-round { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(22,19,20,.72); border: 1px solid rgba(243,239,237,.28); color: #f3efed; font-size: 1.05rem; transition: background .2s, color .2s; }
+        .social-icon-round:hover { background: #f3efed; color: #171315; }
+        :root { --ring: 96px; --accent: #e5827a; --accent-deep: #b4463d; --r-card: 16px; --r-ctl: 10px; }
+        @media (min-width: 640px) { :root { --ring: 112px; } }
+        .play-ring { flex: none; display: grid; place-items: center; width: var(--ring); height: var(--ring); border-radius: 50%; background: rgba(18,15,16,.55); border: 3px solid rgba(243,239,237,.28); cursor: pointer; transition: transform .15s; box-shadow: 0 10px 30px -10px rgba(10,7,9,.5); }
+        .play-ring:hover { transform: scale(1.04); }
+        .play-disc { display: grid; place-items: center; width: calc(var(--ring) - 24px); height: calc(var(--ring) - 24px); border-radius: 50%; background: #f1edea; color: #171315; font-size: calc(var(--ring) * 0.32); }
+        #playIcon.fa-play { margin-left: 5px; }
+        .vol { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; cursor: pointer; background: linear-gradient(to right, var(--accent) var(--v, 65%), rgba(243,239,237,.3) var(--v, 65%)); }
+        .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 0; }
+        .vol::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); border: 0; }
+        .vol::-moz-range-track { background: transparent; }
+        .field { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 32px; padding: 0 .9rem; background: rgba(10,7,9,.28); border: 1px solid rgba(243,239,237,.14); border-radius: var(--r-ctl); font-size: 13.5px; }
+        .copy { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; color: #b3acaa; cursor: pointer; flex: none; }
+        .copy::before { content: '['; } .copy::after { content: ']'; }
+        .copy:hover, .copy.is-copied { color: #f3efed; }
+        .btn-coral { display: inline-flex; align-items: center; gap: .5rem; min-height: 32px; padding: 0 .9rem; background: var(--accent-deep); color: #f3efed; font-size: 13.5px; font-weight: 500; border-radius: var(--r-ctl); transition: filter .15s; }
+        .btn-coral:hover { filter: brightness(1.1); }
+        .btn-ghost { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 32px; background: rgba(243,239,237,.15); border: 1px solid rgba(243,239,237,.12); color: #f3efed; font-size: 13.5px; font-weight: 500; border-radius: var(--r-ctl); transition: background .15s; }
+        .btn-ghost:hover { background: rgba(243,239,237,.18); }
+
+        /* Keyboard focus, legal pages and cookie banner */
+        a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #fda4af; outline-offset: 3px; border-radius: 4px; }
+        .legal-link { color: #d6cfcd; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+        .legal-link:hover { color: #f3efed; }
+        dialog.legal { background: #141011; color: #e8e2e0; border: 1px solid #463f41; border-radius: var(--r-card); box-shadow: 0 30px 90px -24px rgba(10,7,9,.6); padding: 0; width: min(42rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); }
+        dialog.legal::backdrop { background: rgba(10,7,9, 0.75); }
+        .legal-wrap { display: flex; flex-direction: column; max-height: calc(100dvh - 1.5rem); }
+        .legal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid #352f31; }
+        .legal-head h2 { margin: 0; font-size: 1.25rem; font-weight: 700; color: #f3efed; }
+        .legal-close, .ck-btn { background: #221d1f; color: #f3efed; border: 1px solid #a39c9a; border-radius: var(--r-ctl); padding: .6rem 1rem; font-weight: 600; cursor: pointer; }
+        .legal-close:hover, .ck-btn:hover { background: #2e2729; }
+        .legal-body { overflow: auto; padding: 1rem 1.25rem 1.5rem; font-size: .95rem; line-height: 1.65; }
+        .legal-body h3 { color: #f3efed; font-weight: 700; font-size: 1rem; margin: 1.25rem 0 .35rem; }
+        .legal-body p, .legal-body ul { margin: 0 0 .75rem; }
+        .legal-body ul { padding-left: 1.25rem; list-style: disc; }
+        .legal-body a, .legal-body .legal-link { color: #fda4af; text-decoration: underline; text-underline-offset: 3px; }
+        .legal-body code { background: #221d1f; padding: 0 .25rem; border-radius: .25rem; }
+        .legal-body .meta { color: #a39c9a; font-size: .85rem; }
+        .ph { background: #fde68a; color: #171315; padding: 0 .25rem; border-radius: .25rem; }
+        .cookie-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #141011; border-top: 1px solid #463f41; color: #e8e2e0; padding: 1rem; max-height: 85dvh; overflow: auto; box-shadow: 0 -12px 40px -16px rgba(10,7,9,.45); }
+        .cookie-bar[hidden], .cookie-panel[hidden] { display: none; }
+        .cookie-inner { max-width: 56rem; margin: 0 auto; display: grid; gap: .75rem; font-size: .9rem; line-height: 1.5; }
+        .cookie-inner p { margin: 0; }
+        .cookie-inner a, .cookie-inner .legal-link { color: #fda4af; text-decoration: underline; text-underline-offset: 3px; }
+        .ck-title { font-weight: 700; color: #f3efed; font-size: 1rem; }
+        .cookie-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .cookie-actions .ck-btn { flex: 1 1 9rem; }
+        .cookie-panel { display: grid; gap: .6rem; border: 1px solid #463f41; border-radius: var(--r-ctl); padding: .75rem; }
+        .ck-row { display: flex; gap: .6rem; align-items: flex-start; }
+        .ck-static { padding-left: 1.7rem; }
+        .ck-row input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent-deep); flex: none; }
+    </style>
+    <!-- Styles, icons and the title font are served from this site: no third-party requests on load -->
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/fontawesome.css">
+    <link rel="stylesheet" href="assets/tailwind.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-psychedelicPurple selection:text-white">
+
+    <!-- Cookie banner: non-blocking, equal buttons, nothing pre-ticked -->
+    <div id="cookieBar" class="cookie-bar" role="dialog" aria-modal="false" aria-labelledby="cb-title" aria-describedby="cb-text" hidden>
+        <div class="cookie-inner">
+            <p id="cb-title" class="ck-title" tabindex="-1">Cookie choices</p>
+            <p id="cb-text">This site sets no tracking or advertising cookies. It only remembers your choice on this device. Optional analytics or marketing tools, if we ever add them, stay off unless you allow them. <a href="#cookies" data-open="cookies">Cookie Policy</a></p>
+            <div id="cookiePanel" class="cookie-panel" hidden>
+                <p class="ck-row ck-static"><span><strong>Strictly necessary</strong> (always on). Remembers this choice on your device.</span></p>
+                <label class="ck-row"><input type="checkbox" id="ck-analytics"><span><strong>Analytics.</strong> Optional. No analytics tool is used at the moment.</span></label>
+                <label class="ck-row"><input type="checkbox" id="ck-marketing"><span><strong>Marketing.</strong> Optional. No marketing tool is used at the moment.</span></label>
+                <button type="button" id="ck-save" class="ck-btn">Save choices</button>
+            </div>
+            <div class="cookie-actions">
+                <button type="button" id="ck-accept" class="ck-btn">Accept all</button>
+                <button type="button" id="ck-reject" class="ck-btn">Reject non-essential</button>
+                <button type="button" id="ck-custom" class="ck-btn" aria-expanded="false" aria-controls="cookiePanel">Customize</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Dark gradient over the photo -->
+    <div class="bg-overlay fixed inset-0 z-0 pointer-events-none"></div>
+
+    <div class="relative z-10 mx-auto flex w-full max-w-[764px] flex-grow flex-col px-4 pb-8 pt-10 md:pt-[3.6rem]">
+        <header class="text-center">
+            <h1 class="site-title font-brand text-white">HetaEra Salax Radio</h1>
+            <p class="mt-2.5 text-base italic text-[#dddedd] sm:text-lg">«Where thoughts turn into fantasies»</p>
+            <div class="mt-[1.4rem] flex justify-center gap-3">
+                <a href="https://discord.gg/bZxsDg6Tx" target="_blank" rel="noopener noreferrer" class="social-icon-round" aria-label="HetaEra Salax Radio on Discord (opens in a new tab)" title="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/hetaera_salax_radio" target="_blank" rel="noopener noreferrer" class="social-icon-round" aria-label="HetaEra Salax Radio on Instagram (opens in a new tab)" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.tiktok.com/@nikos.andrikoppp" target="_blank" rel="noopener noreferrer" class="social-icon-round" aria-label="HetaEra Salax Radio on TikTok (opens in a new tab)" title="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+            </div>
+        </header>
+
+        <main class="glass mt-10 px-5 pb-[18px] pt-6 md:mt-[clamp(2.5rem,17vh,11rem)]">
+            <div class="relative flex items-center justify-center">
+                <canvas id="wave" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+                <button id="playBtn" type="button" aria-label="Play" class="play-ring relative">
+                    <span class="play-disc"><i id="playIcon" class="fas fa-play" aria-hidden="true"></i></span>
+                </button>
+            </div>
+            <!-- Now playing: filled from the stream host, hidden if unavailable -->
+            <p id="nowPlaying" hidden aria-live="polite" class="mt-3 truncate text-center text-sm text-gray-300"></p>
+            <div class="mt-3.5 flex items-center justify-center gap-3">
+                <button id="muteBtn" type="button" aria-label="Mute" title="Mute / Unmute" class="cursor-pointer text-gray-400 transition-colors hover:text-white">
+                    <i id="volumeIcon" class="fas fa-volume-up text-[15px]" aria-hidden="true"></i>
+                </button>
+                <input type="range" id="volumeSlider" aria-label="Volume" min="0" max="1" step="0.01" value="0.65" class="vol w-[160px]">
+            </div>
+        </main>
+
+        <section aria-label="Support and contact" class="mt-[26px] grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div class="glass card flex flex-col">
+                <h2 class="flex items-center gap-[9px] text-lg font-semibold leading-7 text-white"><i class="fas fa-heart text-[1.05rem]" aria-hidden="true"></i>Support Us</h2>
+                <p class="mt-1.5 text-[13.5px] text-[#bdbdbc]">To support us and keep the 24/7 radio live.</p>
+                <a href="https://www.paypal.me/NikosAndrikopoulos" target="_blank" rel="noopener noreferrer" class="btn-coral mt-4 w-fit"><i class="fas fa-heart" aria-hidden="true"></i>PayPal Support</a>
+            </div>
+            <div class="glass card flex flex-col">
+                <h2 class="flex items-center gap-[9px] text-lg font-semibold leading-7 text-white"><i class="fas fa-envelope text-[1.05rem]" aria-hidden="true"></i>Contact</h2>
+                <p class="mt-1.5 text-[13.5px] text-[#bdbdbc]">For contact, suggestions, or information.</p>
+                <div class="field mt-4">
+                    <span class="min-w-0 truncate">hetaerasalax@gmail.com</span>
+                    <button id="copyEmailBtn" type="button" aria-label="Copy email address" class="copy"><span id="copyBtnText">Copy</span></button>
+                </div>
+                <a href="mailto:hetaerasalax@gmail.com" class="btn-ghost mt-3"><i class="fas fa-paper-plane" aria-hidden="true"></i>Send Direct Email</a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="w-full border-t border-white/10 py-6 px-4 text-center text-xs text-gray-300 relative z-10">
+        <nav aria-label="Legal" class="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <a href="#privacy" data-open="privacy" class="legal-link">Privacy Policy</a>
+            <a href="#terms" data-open="terms" class="legal-link">Terms of Service</a>
+            <a href="#refunds" data-open="refunds" class="legal-link">Refund &amp; Cancellation</a>
+            <a href="#cookies" data-open="cookies" class="legal-link">Cookie Policy</a>
+            <button type="button" class="legal-link" data-cookie-settings>Cookie Settings</button>
+            <a href="mailto:hetaerasalax@gmail.com?subject=Data%20deletion%20request&amp;body=Please%20delete%20the%20personal%20data%20you%20hold%20about%20me." class="legal-link">Request data deletion</a>
+        </nav>
+        <p class="mb-1">HetaEra Salax Radio, a free online radio. Contact: <a href="mailto:hetaerasalax@gmail.com" class="legal-link">hetaerasalax@gmail.com</a></p>
+        <p>© 2026 HetaEra Salax Radio • «Where thoughts turn into fantasies»</p>
+    </footer>
+
+    <!-- Legal pages -->
+    <dialog id="d-privacy" class="legal" aria-labelledby="t-privacy"><div class="legal-wrap">
+        <div class="legal-head"><h2 id="t-privacy">Privacy Policy</h2><button type="button" class="legal-close" data-close>Close</button></div>
+        <div class="legal-body">
+            <p class="meta">Last updated: <time datetime="2026-12-12">12 December 2026</time></p>
+            <h3>Who we are</h3>
+            <p>HetaEra Salax Radio (“we”) runs this website and its free online radio stream. For anything about your data, write to <a href="mailto:hetaerasalax@gmail.com">hetaerasalax@gmail.com</a>.</p>
+            <!-- TODO(owner): replace the highlighted text with your full name or business name and your country -->
+            <p>Operator: <span class="ph">[your full name or business name, and country]</span></p>
+            <h3>What we collect and why</h3>
+            <ul>
+                <li><strong>Visiting the site.</strong> Our host, Vercel Inc., processes technical data such as your IP address, browser type and the pages requested, so the site can be delivered and kept secure. Basis: our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</li>
+                <li><strong>Listening.</strong> When you press play, your device connects directly to our streaming provider, FastCast4u, which receives your IP address and the technical data needed to send the audio. As soon as the page opens, it also asks that server which track is playing. The provider may keep its own logs and listener statistics under its own policy. Basis: our legitimate interest in providing the radio.</li>
+                <li><strong>Emailing us.</strong> If you write to us, we use your email address and message only to reply and handle your request, and keep them no longer than needed or than the law requires. Basis: our legitimate interest in answering you.</li>
+                <li><strong>Donations.</strong> Donations are made on PayPal, which is responsible for your payment details. We only see what PayPal shows the recipient of a payment, such as your name, email address and the amount.</li>
+                <li><strong>Cookies and local storage.</strong> We set no cookies. Your cookie choice is remembered on your device. See the <a href="#cookies" data-open="cookies">Cookie Policy</a>.</li>
+            </ul>
+            <p>We have no user accounts, forms or newsletters. We do not use analytics or advertising tools today, do not sell your data and do not make automated decisions about you.</p>
+            <h3>Who receives data</h3>
+            <p>Vercel Inc. (hosting), FastCast4u (streaming) and PayPal (only if you donate). Some of them are based outside the European Economic Area, for example Vercel Inc. in the United States. If you follow links to Discord, Instagram or TikTok, you leave this site and their own policies apply.</p>
+            <h3>Your rights</h3>
+            <p>If data protection law such as the GDPR applies to you, you can ask us for access to your data, correction, deletion, restriction or a portable copy, you can object to our processing, and you can withdraw consent at any time through Cookie Settings in the footer. You can also complain to the data protection authority in your country. We answer within one month.</p>
+            <p><a href="mailto:hetaerasalax@gmail.com?subject=Data%20deletion%20request&amp;body=Please%20delete%20the%20personal%20data%20you%20hold%20about%20me.">Request data deletion by email</a></p>
+            <h3>Emails and unsubscribing</h3>
+            <p>We do not run a mailing list or send newsletters. If you have written to us and do not want further replies, <a href="mailto:hetaerasalax@gmail.com?subject=Stop%20emailing%20me&amp;body=Please%20do%20not%20email%20me%20again.">tell us</a> and we will stop.</p>
+            <h3>Changes</h3>
+            <p>If we change this policy, we will update the date at the top.</p>
+        </div>
+    </div></dialog>
+
+    <dialog id="d-terms" class="legal" aria-labelledby="t-terms"><div class="legal-wrap">
+        <div class="legal-head"><h2 id="t-terms">Terms of Service</h2><button type="button" class="legal-close" data-close>Close</button></div>
+        <div class="legal-body">
+            <p class="meta">Last updated: <time datetime="2026-12-12">12 December 2026</time></p>
+            <h3>1. About the service</h3>
+            <p>HetaEra Salax Radio is a free online radio. By using this website or the stream you accept these terms. If you do not accept them, please do not use the service.</p>
+            <h3>2. Using the radio</h3>
+            <p>The radio is for your personal, non-commercial listening. Please do not use it unlawfully, try to disrupt or overload it, try to gain unauthorised access, or re-broadcast, sell or commercially exploit the stream without our written permission.</p>
+            <h3>3. Availability</h3>
+            <p>We aim to keep the radio live 24/7 but cannot promise it will always be available or free of errors. We may change, pause or stop any part of it at any time. The service is provided “as is”.</p>
+            <h3>4. Content and rights</h3>
+            <p>The music and other material in the stream belong to their respective owners, and nothing here gives you rights to them. The site’s name, logo and design belong to us or are used with permission. If you believe something in the stream or on the site infringes your rights, email us and we will look into it promptly.</p>
+            <h3>5. Donations</h3>
+            <p>Donations are voluntary and do not buy any product or special access. See the <a href="#refunds" data-open="refunds">Refund &amp; Cancellation Policy</a>.</p>
+            <h3>6. Links to other sites</h3>
+            <p>We link to Discord, Instagram, TikTok and PayPal. We do not control those services and are not responsible for them.</p>
+            <h3>7. Liability</h3>
+            <p>To the extent the law allows, we are not liable for indirect or consequential loss from using the radio or the site. Nothing in these terms limits liability that cannot be limited by law, or any mandatory consumer rights you have in your country.</p>
+            <h3>8. Changes and governing law</h3>
+            <p>We may update these terms, and the date above shows the latest version. They are governed by the law of the country where the operator is based, without affecting mandatory consumer protections in your country of residence.</p>
+            <h3>9. Contact</h3>
+            <p><a href="mailto:hetaerasalax@gmail.com">hetaerasalax@gmail.com</a></p>
+        </div>
+    </div></dialog>
+
+    <dialog id="d-refunds" class="legal" aria-labelledby="t-refunds"><div class="legal-wrap">
+        <div class="legal-head"><h2 id="t-refunds">Refund &amp; Cancellation Policy</h2><button type="button" class="legal-close" data-close>Close</button></div>
+        <div class="legal-body">
+            <p class="meta">Last updated: <time datetime="2026-12-12">12 December 2026</time></p>
+            <h3>Nothing to cancel</h3>
+            <p>Listening is free. We sell no subscriptions, memberships, paid features or goods, and we never charge you automatically, so there is nothing to cancel.</p>
+            <h3>Donations</h3>
+            <p>Donations are voluntary one-time gifts made through PayPal. They are not payment for a product or service, so they are not refundable by default.</p>
+            <h3>Mistaken or unauthorised donations</h3>
+            <p>If you donated by mistake or did not authorise a payment, email us as soon as possible with the date, amount and PayPal transaction ID. We will review your request and reply. You can also use PayPal’s own dispute process.</p>
+            <p><a href="mailto:hetaerasalax@gmail.com?subject=Donation%20refund%20request&amp;body=Date%3A%0AAmount%3A%0APayPal%20transaction%20ID%3A">Email a refund request</a></p>
+            <h3>No hidden costs</h3>
+            <p>We add no fees. Any PayPal fee or currency conversion is shown by PayPal before you confirm a payment. This policy does not affect any rights you have under the law.</p>
+        </div>
+    </div></dialog>
+
+    <dialog id="d-cookies" class="legal" aria-labelledby="t-cookies"><div class="legal-wrap">
+        <div class="legal-head"><h2 id="t-cookies">Cookie Policy</h2><button type="button" class="legal-close" data-close>Close</button></div>
+        <div class="legal-body">
+            <p class="meta">Last updated: <time datetime="2026-12-12">12 December 2026</time></p>
+            <h3>What we use</h3>
+            <p>This site sets no cookies. It saves one item in your browser’s local storage, called <code>hsr_consent</code>, to remember your cookie choice. It is strictly necessary for that purpose and is not used to track you.</p>
+            <h3>Optional categories</h3>
+            <ul>
+                <li><strong>Analytics:</strong> off by default. No analytics tool is loaded today.</li>
+                <li><strong>Marketing:</strong> off by default. No marketing or advertising tool is loaded today.</li>
+            </ul>
+            <p>If we add such a tool in the future, it will only load after you allow its category.</p>
+            <h3>Third parties</h3>
+            <p>Fonts, icons and styles are served from this site, not from external servers. When you press play, the stream comes from our streaming provider (see the <a href="#privacy" data-open="privacy">Privacy Policy</a>). Discord, Instagram, TikTok and PayPal have their own cookies once you open them.</p>
+            <h3>Change your choice</h3>
+            <p><button type="button" class="legal-link" data-cookie-settings>Open Cookie Settings</button> at any time. You can also clear local storage in your browser settings.</p>
+        </div>
+    </div></dialog>
+
+    <!-- To add analytics later, add it like this. It stays blocked until the visitor allows that category:
+         <script type="text/plain" data-consent="analytics" src="https://example.com/analytics.js"></script> -->
+    <script>
+        (function () {
+            // Legal pages: native modal dialogs, also reachable by link (#privacy, #terms, #refunds, #cookies)
+            const dialogs = {};
+            document.querySelectorAll('dialog.legal').forEach(d => {
+                const name = d.id.slice(2);
+                dialogs[name] = d;
+                d.addEventListener('click', e => { if (e.target === d) d.close(); });
+                d.querySelector('[data-close]').addEventListener('click', () => d.close());
+                d.addEventListener('close', () => { if (location.hash.slice(1) === name) history.replaceState(null, '', location.pathname + location.search); });
+            });
+            function openLegal(name) {
+                const d = dialogs[name];
+                if (!d || d.open) return;
+                Object.values(dialogs).forEach(x => { if (x.open) x.close(); });
+                d.showModal();
+            }
+            document.addEventListener('click', e => {
+                const a = e.target.closest('[data-open]');
+                if (!a) return;
+                e.preventDefault();
+                history.replaceState(null, '', '#' + a.dataset.open);
+                openLegal(a.dataset.open);
+            });
+            window.addEventListener('hashchange', () => openLegal(location.hash.slice(1)));
+
+            // Cookie consent: optional categories are off until the visitor opts in
+            const KEY = 'hsr_consent';
+            const bar = document.getElementById('cookieBar'), panel = document.getElementById('cookiePanel');
+            const customBtn = document.getElementById('ck-custom');
+            const boxes = { analytics: document.getElementById('ck-analytics'), marketing: document.getElementById('ck-marketing') };
+            const read = () => { try { const c = JSON.parse(localStorage.getItem(KEY)); return c && c.v === 1 ? c : null; } catch (e) { return null; } };
+            let current = read();
+
+            function activate(c) {   // run scripts that were blocked until their category was allowed
+                document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(old => {
+                    if (!c[old.dataset.consent]) return;
+                    const s = document.createElement('script');
+                    for (const a of old.attributes) if (a.name !== 'type' && a.name !== 'data-consent') s.setAttribute(a.name, a.value);
+                    s.text = old.text;
+                    old.replaceWith(s);
+                });
+            }
+            function setPanel(open) { panel.hidden = !open; customBtn.setAttribute('aria-expanded', String(open)); }
+            function save(analytics, marketing) {
+                const prev = current;
+                current = { v: 1, analytics: !!analytics, marketing: !!marketing, date: new Date().toISOString().slice(0, 10) };
+                try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+                bar.hidden = true;
+                if (prev && ((prev.analytics && !current.analytics) || (prev.marketing && !current.marketing))) location.reload();   // stop anything already running
+                else activate(current);
+            }
+            function showBar(withPanel) {
+                boxes.analytics.checked = !!(current && current.analytics);   // never pre-ticked
+                boxes.marketing.checked = !!(current && current.marketing);
+                setPanel(withPanel);
+                bar.hidden = false;
+                if (withPanel) document.getElementById('cb-title').focus();
+            }
+            document.getElementById('ck-accept').addEventListener('click', () => save(true, true));
+            document.getElementById('ck-reject').addEventListener('click', () => save(false, false));
+            document.getElementById('ck-save').addEventListener('click', () => save(boxes.analytics.checked, boxes.marketing.checked));
+            customBtn.addEventListener('click', () => setPanel(panel.hidden));
+            bar.addEventListener('keydown', e => { if (e.key === 'Escape' && current) bar.hidden = true; });
+            document.addEventListener('click', e => {
+                if (!e.target.closest('[data-cookie-settings]')) return;
+                Object.values(dialogs).forEach(x => { if (x.open) x.close(); });
+                showBar(true);
+            });
+            if (current) activate(current); else showBar(false);
+            openLegal(location.hash.slice(1));
+        })();
+    </script>
+
+    <!-- JS Logic -->
+    <script>
+        let audio = new Audio();
+        let streamUrl = "https://eu4.fastcast4u.com/proxy/nikoshetaera/stream";
+        let previousVolume = 0.65; // Αποθήκευση έντασης για το Mute/Unmute
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const playBtn = document.getElementById('playBtn');
+            const playIcon = document.getElementById('playIcon');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const muteBtn = document.getElementById('muteBtn');
+            const volumeIcon = document.getElementById('volumeIcon');
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+
+            let isPlaying = false;
+
+            playBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    audio.pause();
+                    audio.src = ""; 
+                    isPlaying = false;
+                    playIcon.className = 'fas fa-play';
+                    playBtn.setAttribute('aria-label', 'Play');
+                    wake();
+                } else {
+                    startStream(corsMode !== 'off');
+                }
+            });
+
+            audio.volume = volumeSlider.value;
+            audio.muted = false;
+
+            // Αλλαγή έντασης με το slider
+            volumeSlider.addEventListener('input', (e) => {
+                const val = parseFloat(e.target.value);
+                audio.volume = val;
+                if (val > 0) {
+                    audio.muted = false; 
+                }
+                updateVolumeIcon(audio.muted ? 0 : audio.volume);
+            });
+
+            // Άμεσο Mute/Unmute με κλικ στο εικονίδιο του ηχείου
+            muteBtn.addEventListener('click', () => {
+                if (!audio.muted && audio.volume > 0) {
+                    previousVolume = audio.volume; // Αποθήκευση τρέχουσας έντασης
+                    audio.muted = true;
+                    audio.volume = 0;
+                    volumeSlider.value = 0;
+                } else {
+                    audio.muted = false;
+                    audio.volume = previousVolume > 0 ? previousVolume : 0.65; // Επαναφορά προηγούμενης έντασης
+                    volumeSlider.value = audio.volume;
+                }
+                updateVolumeIcon(audio.muted ? 0 : audio.volume);
+            });
+
+            function updateVolumeIcon(vol) {
+                muteBtn.setAttribute('aria-label', (audio.muted || vol == 0) ? 'Unmute' : 'Mute');
+                volumeSlider.style.setProperty('--v', (volumeSlider.value * 100) + '%');
+                if (audio.muted || vol == 0) {
+                    volumeIcon.className = 'fas fa-volume-mute text-[15px] text-rose-500';
+                } else if (vol < 0.5) {
+                    volumeIcon.className = 'fas fa-volume-down text-[15px]';
+                } else {
+                    volumeIcon.className = 'fas fa-volume-up text-[15px]';
+                }
+            }
+
+            copyEmailBtn.addEventListener('click', () => {
+                const email = 'hetaerasalax@gmail.com';
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyBtnText.textContent = 'Copied!';
+                copyEmailBtn.classList.add('is-copied');
+
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy';
+                    copyEmailBtn.classList.remove('is-copied');
+                }, 2000);
+            });
+
+            // Sound wave: thin mirrored bars in one colour. In Chromium browsers they follow the real audio when the
+            // stream host allows it (CORS). The audio is only tapped for analysis and never rerouted, so playback cannot
+            // be affected. Elsewhere a gentle idle wave runs. When nothing plays, the wave rests as a dim, still shape.
+            const cv = document.getElementById('wave');
+            const cx = cv.getContext('2d');
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#e5827a';
+            let BARS = 96;
+            const env = i => Math.pow(Math.sin(Math.PI * (i + 0.5) / BARS), 0.6);   // taller in the middle, like a track waveform
+            const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   // fixed pseudo-random 0..1 per bar
+            const rest = i => (0.4 + 0.6 * env(i)) * (0.22 + 0.78 * (0.6 * rnd(i) + 0.4 * Math.abs(Math.sin(i * 0.31 + 0.5))));
+            let level = Array.from({ length: BARS }, (_, i) => rest(i));
+            let corsMode = (typeof audio.captureStream === 'function' && navigator.userAgentData) ? 'try' : 'off';
+            let corsOn = false, actx = null, analyser = null, bins = null, tapSrc = null;
+            let raf = 0, zeroFrames = 0, lastTap = 0, act = 0;
+
+            function startStream(cors, downgraded) {
+                if (cors) audio.crossOrigin = 'anonymous'; else audio.removeAttribute('crossorigin');
+                audio.src = streamUrl;
+                audio.load();
+                audio.play().then(() => {
+                    isPlaying = true;
+                    corsOn = cors;
+                    if (downgraded) corsMode = 'off';   // the plain way worked where the CORS way did not
+                    playIcon.className = 'fas fa-pause';
+                    playBtn.setAttribute('aria-label', 'Pause');
+                    wake();
+                }).catch(error => {
+                    // CORS attempt failed (host sends no CORS headers): play the plain way, exactly as before, with the idle wave.
+                    if (cors && error.name !== 'AbortError' && error.name !== 'NotAllowedError') { startStream(false, true); return; }
+                    console.error('Playback error:', error);
+                });
+            }
+
+            function tap() {
+                try {
+                    const ms = audio.captureStream();
+                    if (!ms.getAudioTracks().length) return;
+                    if (!actx) {
+                        actx = new (window.AudioContext || window.webkitAudioContext)();
+                        analyser = actx.createAnalyser();
+                        analyser.fftSize = 2048;
+                        analyser.smoothingTimeConstant = 0.7;
+                        bins = new Uint8Array(analyser.frequencyBinCount);
+                    }
+                    if (actx.state === 'suspended') actx.resume().catch(() => {});
+                    tapSrc = actx.createMediaStreamSource(ms);
+                    tapSrc.connect(analyser);   // analysis only: not connected to the speakers
+                } catch (e) { tapSrc = null; }
+            }
+
+            function untap() { if (tapSrc) { tapSrc.disconnect(); tapSrc = null; } }
+
+            function updateLevels(t) {
+                const live = isPlaying && !audio.muted && audio.volume > 0;
+                let real = false;
+                if (live && corsOn) {
+                    if (!tapSrc && t - lastTap > 700) { lastTap = t; tap(); }
+                    if (tapSrc && actx.state === 'running') {
+                        analyser.getByteFrequencyData(bins);
+                        const hz = actx.sampleRate / analyser.fftSize;
+                        let energy = 0;
+                        for (let i = 0; i < BARS; i++) {   // 60 Hz to 12 kHz on a log scale
+                            const lo = Math.max(1, Math.round(60 * Math.pow(200, i / BARS) / hz));
+                            const hi = Math.max(lo + 1, Math.round(60 * Math.pow(200, (i + 1) / BARS) / hz));
+                            let peak = 0;
+                            for (let b = lo; b < hi; b++) peak = Math.max(peak, bins[b]);
+                            energy += peak;
+                            const v = Math.min(1, Math.pow(peak / 255, 1.6) * (0.85 + 0.8 * i / BARS) * (0.45 + 0.55 * env(i)));
+                            level[i] += (v - level[i]) * 0.6;
+                        }
+                        zeroFrames = energy === 0 ? zeroFrames + 1 : 0;
+                        real = zeroFrames < 90;   // if the tap stays silent, show the idle wave instead
+                    }
+                }
+                if (!real) {
+                    for (let i = 0; i < BARS; i++) {
+                        const goal = live ? (0.4 + 0.6 * env(i)) * (0.2 + 0.8 * (0.5 * rnd(i) + 0.5 * Math.abs(Math.sin(t / 420 + i * 0.55) * Math.sin(t / 970 + i * 0.21)))) : rest(i);
+                        level[i] += (goal - level[i]) * 0.15;
+                    }
+                }
+                act += ((live ? 1 : 0) - act) * 0.08;
+            }
+
+            function draw() {
+                const r = window.devicePixelRatio || 1;
+                const W = Math.round(cv.clientWidth * r), H = Math.round(cv.clientHeight * r);
+                if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+                const n = Math.max(24, Math.round(W / (5 * r)));
+                if (n !== BARS) { BARS = n; level = Array.from({ length: n }, (_, i) => rest(i)); }
+                cx.clearRect(0, 0, W, H);
+                cx.fillStyle = accent;
+                cx.globalAlpha = 0.88 + 0.12 * act;
+                const slot = W / BARS, bw = Math.max(2 * r, slot * 0.5);
+                const maxH = Math.min(H, 60 * r), clear = (playBtn.offsetWidth + 28) * r / 2;   // keep the bars clear of the button
+                for (let i = 0; i < BARS; i++) {   // mirrored bars
+                    const x = i * slot + (slot - bw) / 2;
+                    if (Math.abs(x + bw / 2 - W / 2) < clear) continue;
+                    const bh = Math.max(3 * r, Math.min(1, level[i]) * maxH), y = (H - bh) / 2;
+                    cx.beginPath();
+                    if (cx.roundRect) cx.roundRect(x, y, bw, bh, bw / 2); else cx.rect(x, y, bw, bh);
+                    cx.fill();
+                }
+                cx.globalAlpha = 1;
+            }
+
+            function frame(t) {
+                updateLevels(t);
+                draw();
+                raf = (isPlaying || act > 0.01 || level.some((v, i) => Math.abs(v - rest(i)) > 0.01)) ? requestAnimationFrame(frame) : 0;
+            }
+
+            function wake() {
+                if (!isPlaying) { untap(); zeroFrames = 0; }
+                if (!raf && !calm) raf = requestAnimationFrame(frame);
+            }
+
+            if (window.ResizeObserver) new ResizeObserver(draw).observe(cv);
+            draw();
+
+            // Now playing: asks the stream host for the current track, tries common formats in turn.
+            // If none answers (blocked or unsupported), nothing is shown.
+            const npEl = document.getElementById('nowPlaying');
+            const su = new URL(streamUrl);
+            const root = su.origin + su.pathname.replace(/\/stream\/?$/, '');
+            const user = su.pathname.split('/')[2] || '';
+            const clean = t => (typeof t === 'string' ? t.replace(/\s+/g, ' ').trim() : '');
+            const sources = [
+                { url: su.origin + '/rpc/' + user + '/streaminfo.get', read: d => { const r = d.data && d.data[0]; const t = r && r.track; return t && t.title ? (t.artist ? t.artist + ' - ' + t.title : t.title) : (r && r.title); } },
+                { url: root + '/stats?sid=1&json=1', read: d => d.songtitle },
+                { url: root + '/status-json.xsl', read: d => { let x = d.icestats && d.icestats.source; x = Array.isArray(x) ? x[0] : x; return x && (x.artist && x.title ? x.artist + ' - ' + x.title : x.title); } },
+                { url: root + '/7.html', text: true, read: t => t.replace(/<[^>]*>/g, '').split(',').slice(6).join(',') }
+            ];
+            let working = -1, failures = 0, timer = null;
+
+            function setNowPlaying(text) {
+                if (npEl.textContent !== text) npEl.textContent = text;
+                npEl.hidden = !text;   // nothing to show: the line stays out of the layout
+            }
+
+            async function ask(src) {
+                const ctl = new AbortController();
+                const stop = setTimeout(() => ctl.abort(), 5000);
+                try {
+                    const res = await fetch(src.url, { signal: ctl.signal, cache: 'no-store' });
+                    if (!res.ok) return '';
+                    return clean(src.read(src.text ? await res.text() : await res.json()));
+                } catch (e) { return ''; } finally { clearTimeout(stop); }
+            }
+
+            async function refreshNowPlaying() {
+                const order = working >= 0 ? [working] : sources.map((_, i) => i);
+                for (const i of order) {
+                    const title = await ask(sources[i]);
+                    if (title) {
+                        working = i; failures = 0;
+                        setNowPlaying('Now playing: ' + title);
+                        return;
+                    }
+                }
+                working = -1; failures++;
+                setNowPlaying('');
+            }
+
+            function pollNowPlaying() {
+                clearTimeout(timer);
+                if (document.hidden || failures >= 2) return;   // pause when tab hidden, give up after 2 empty rounds
+                refreshNowPlaying().then(() => { timer = setTimeout(pollNowPlaying, 20000); });
+            }
+            playBtn.addEventListener('click', () => { failures = 0; pollNowPlaying(); });
+            document.addEventListener('visibilitychange', pollNowPlaying);
+            pollNowPlaying();
+        });
+    </script>
+</body>
+</html>
